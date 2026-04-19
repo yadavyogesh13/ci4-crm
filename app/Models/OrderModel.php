@@ -23,6 +23,25 @@ class OrderModel extends Model
         'status'      => 'required|in_list[Pending,Completed]',
     ];
 
+    protected $validationMessages = [
+        'customer_id' => [
+            'required'       => 'Please select a customer.',
+            'is_not_unique'  => 'The selected customer is invalid.'
+        ],
+        'order_date' => [
+            'required'   => 'Order date is required.',
+            'valid_date' => 'Please provide a valid date.'
+        ],
+        'amount' => [
+            'required' => 'Amount is required.',
+            'decimal'  => 'Amount must be a valid decimal number.'
+        ],
+        'status' => [
+            'required' => 'Status is required.',
+            'in_list'  => 'Status must be either Pending or Completed.'
+        ],
+    ];
+
     /**
      * Prevent duplicate orders for the same customer on the same date.
      */

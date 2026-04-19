@@ -12,7 +12,9 @@
                 <select name="customer_id" id="customer_id" class="form-select">
                     <option value="">All Customers</option>
                     <?php foreach ($customers as $customer): ?>
-                        <option value="<?= $customer['id'] ?>"><?= esc($customer['name']) ?></option>
+                        <option value="<?= $customer['id'] ?>" <?= (request()->getGet('customer_id') == $customer['id']) ? 'selected' : '' ?>>
+                            <?= esc($customer['name']) ?>
+                        </option>
                     <?php endforeach; ?>
                 </select>
             </div>

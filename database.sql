@@ -26,5 +26,5 @@ CREATE TABLE IF NOT EXISTS `orders` (
   FOREIGN KEY (`customer_id`) REFERENCES `customers`(`id`) ON DELETE CASCADE
 );
 
--- Optional: Prevent duplicate orders for the same customer on the same date at DB level
--- ALTER TABLE `orders` ADD UNIQUE `unique_order_date` (`customer_id`, `order_date`);
+-- Prevent duplicate orders for the same customer on the same date at DB level
+ALTER TABLE `orders` ADD UNIQUE `unique_order_date` (`customer_id`, `order_date`);

@@ -8,7 +8,7 @@ use CodeIgniter\Router\RouteCollection;
 $routes->get('/', 'Home::index');
 
 // Customer Routes
-$routes->group('customers', function($routes) {
+$routes->group('customers', function ($routes) {
     $routes->get('/', 'CustomerController::index');
     $routes->get('create', 'CustomerController::create');
     $routes->post('store', 'CustomerController::store');
@@ -17,7 +17,7 @@ $routes->group('customers', function($routes) {
 });
 
 // Order Routes
-$routes->group('orders', function($routes) {
+$routes->group('orders', function ($routes) {
     $routes->get('/', 'OrderController::index');
     $routes->get('create', 'OrderController::create');
     $routes->post('store', 'OrderController::store');

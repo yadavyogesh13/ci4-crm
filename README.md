@@ -5,9 +5,10 @@ A simple yet powerful CRM module to manage Customers and their Orders.
 ## Features
 - **Customer Management**: Add, Edit, List with DataTables.
 - **Order Management**: Add Orders linked to customers, List with AJAX filtering.
+- **Deep Linking**: View specific customer orders directly from the customer list.
 - **Filtering**: Filter orders by Customer, Date Range, and Status.
 - **Dashboard**: Real-time stats for Customers, Orders, and Total Revenue.
-- **Validation**: Server-side validation with custom rules (e.g., prevent duplicate orders on the same date).
+- **Validation**: Server-side validation with custom messages and duplicate order prevention.
 - **Premium UI**: Dark-themed sidebar, responsive layout, and clean aesthetics using Bootstrap 5.
 
 ## Prerequisites

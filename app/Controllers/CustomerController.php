@@ -9,30 +9,55 @@ class CustomerController extends BaseController
     public function index()
     {
         $model = new CustomerModel();
-        $data['customers'] = $model->paginate(10);
+        $data = [
+            'customers' => $model->findAll(),
+            'title'     => 'Customer List'
+        ];
 
-        return view('customers/list', $data);
+        return view('customers/index', $data);
     }
 
     public function create()
     {
-        return view('customers/create');
+        return view('customers/create', ['title' => 'Add Customer']);
     }
 
     public function store()
     {
-        $rules = [
-            'name' => 'required',
-            'mobile' => 'required|is_unique[customers.mobile]',
-            'email' => 'required|valid_email'
-        ];
+        $model = new CustomerModel();
+        $data = $this->request->getPost();
 
-        if (!$this->validate($rules)) {
-            return redirect()->back()->withInput();
+        if (!$model->save($data)) {
+            return redirect()->back()->withInput()->with('error', $model->errors());
         }
 
-        (new CustomerModel())->save($this->request->getPost());
+        return redirect()->to('/customers')->with('success', 'Customer created successfully.');
+    }
 
-        return redirect()->to('/customers');
+    public function edit($id)
+    {
+        $model = new CustomerModel();
+        $data = [
+            'customer' => $model->find($id),
+            'title'    => 'Edit Customer'
+        ];
+
+        if (!$data['customer']) {
+            return redirect()->to('/customers')->with('error', 'Customer not found.');
+        }
+
+        return view('customers/edit', $data);
+    }
+
+    public function update($id)
+    {
+        $model = new CustomerModel();
+        $data = $this->request->getPost();
+
+        if (!$model->update($id, $data)) {
+            return redirect()->back()->withInput()->with('error', $model->errors());
+        }
+
+        return redirect()->to('/customers')->with('success', 'Customer updated successfully.');
     }
 }

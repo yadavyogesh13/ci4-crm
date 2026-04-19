@@ -139,7 +139,14 @@
 
                 <?php if (session()->getFlashdata('error')): ?>
                     <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        <?= session()->getFlashdata('error') ?>
+                        <?php 
+                        $error = session()->getFlashdata('error');
+                        if (is_array($error)) {
+                            echo 'Please check the form for errors.';
+                        } else {
+                            echo $error;
+                        }
+                        ?>
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 <?php endif; ?>

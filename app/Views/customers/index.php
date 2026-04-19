@@ -35,6 +35,9 @@
                                 <a href="<?= base_url('/customers/edit/' . $customer['id']) ?>" class="btn btn-info btn-sm">
                                     <i class="fas fa-edit"></i>
                                 </a>
+                                <a href="<?= base_url('/orders?customer_id=' . $customer['id']) ?>" class="btn btn-warning btn-sm" title="View Orders">
+                                    <i class="fas fa-list"></i>
+                                </a>
                                 <a href="<?= base_url('/orders/create?customer_id=' . $customer['id']) ?>" class="btn btn-success btn-sm" title="Add Order">
                                     <i class="fas fa-cart-plus"></i>
                                 </a>
